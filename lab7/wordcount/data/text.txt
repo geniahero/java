@@ -1,0 +1,4 @@
+Java is a language. Java streams and lambda expressions make Java code shorter.
+A lambda is a short anonymous function; lambda expressions are used with functional interfaces.
+Stream API is powerful: stream, map, filter, collect. Python is another language.
+Слово за словом, слово к слову: так получается текст.

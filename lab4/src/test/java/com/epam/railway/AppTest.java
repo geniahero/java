@@ -1,19 +1,17 @@
 package com.epam.railway;
 
-import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.assertNotNull;
 import org.junit.Test;
 
-/**
- * Unit test for simple App.
- */
 public class AppTest 
 {
-    /**
-     * Rigorous Test :-)
-     */
     @Test
-    public void shouldAnswerWithTrue()
-    {
-        assertTrue( true );
+    public void mainShouldRunWithDataFile() {
+        App.main(new String[0]);
+    }
+
+    @Test
+    public void appShouldBeInstantiable() {
+        assertNotNull(new App());
     }
 }

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN">
+    <Properties>
+        <Property name="filePattern">%d{yyyy-MM-dd HH:mm:ss} [%-5level] %c{1} - %msg%n</Property>
+        <Property name="consolePattern">%highlight{%d{HH:mm:ss} [%-5level] %c{1} - %msg%n}{FATAL=bright red, ERROR=red, WARN=yellow, INFO=green, DEBUG=cyan, TRACE=white}</Property>
+    </Properties>
+
+    <Appenders>
+        <!-- Консоль: уровни выводятся разным цветом -->
+        <Console name="Console" target="SYSTEM_OUT">
+            <PatternLayout pattern="${consolePattern}" charset="UTF-8"/>
+        </Console>
+
+        <!-- Файл logs/finance.log: при достижении 1 МБ старый журнал архивируется (до 3 архивов) -->
+        <RollingFile name="File"
+                     fileName="logs/finance.log"
+                     filePattern="logs/archive/finance-%i.log.gz">
+            <PatternLayout pattern="${filePattern}" charset="UTF-8"/>
+            <Policies>
+                <SizeBasedTriggeringPolicy size="1 MB"/>
+            </Policies>
+            <DefaultRolloverStrategy max="3" fileIndex="min"/>
+        </RollingFile>
+    </Appenders>
+
+    <Loggers>
+        <Root level="debug">
+            <AppenderRef ref="Console"/>
+            <AppenderRef ref="File"/>
+        </Root>
+    </Loggers>
+</Configuration>
